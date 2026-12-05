@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { siteConfig } from '@/lib/site-config';
 
 export default function Footer() {
   const t = useTranslations('footer');
@@ -20,7 +21,7 @@ export default function Footer() {
             <h4 className="text-sm font-semibold mb-3" style={{ color: 'var(--color-text-primary)' }}>Links</h4>
             <div className="flex flex-col gap-2">
               <a
-                href="https://www.linkedin.com/newsletters/atlas-of-minds"
+                href={siteConfig.newsletterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm transition-opacity hover:opacity-70"
@@ -29,7 +30,7 @@ export default function Footer() {
                 {t('linkedin')} ↗
               </a>
               <a
-                href="https://github.com/yusufdalbudak/atlas-of-minds-labs"
+                href={siteConfig.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm transition-opacity hover:opacity-70"

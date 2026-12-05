@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { labsRegistry, getLabsByIssue } from '@/lib/labs-registry';
+import { siteConfig } from '@/lib/site-config';
 import type { Metadata } from 'next';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -75,7 +76,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {t('viewAllLabs')}
             </Link>
             <a
-              href="https://www.linkedin.com/newsletters/atlas-of-minds"
+              href={siteConfig.newsletterUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3 rounded-lg font-semibold border transition-opacity hover:opacity-80"
