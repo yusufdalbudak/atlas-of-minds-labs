@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #F9F7F3;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1A1A18;
+  --color-text-secondary: #4A4A45;
+  --color-accent-teal: #2D6E6E;
+  --color-accent-bronze: #8B6914;
+  --color-border: #E2DDD6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="dark"] {
+  --color-bg: #1A1A18;
+  --color-surface: #242420;
+  --color-text-primary: #F9F7F3;
+  --color-text-secondary: #B0AFA8;
+  --color-accent-teal: #3D8E8E;
+  --color-accent-bronze: #A07820;
+  --color-border: #333330;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+code, pre, .mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+.katex {
+  font-size: 1.1em;
 }
